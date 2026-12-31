@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>每日韓文新聞播報 2026-12-31</title>
+<title>每日韓文新聞播報</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1220;color:#f5efe2;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.6}
@@ -44,7 +44,7 @@ h2{color:#d9a441;margin:30px 0 4px}
 .meta,.note{color:#a99f83;font-size:.88rem}
 footer{color:#a99f83;font-size:.88rem;margin-top:34px;border-top:1px solid #223254;padding-top:14px}
 </style></head><body><main>
-<div class="top"><div><p class="kicker">每日韓文新聞播報</p><h1 id="titleDate">2026-12-31</h1></div>
+<div class="top"><div><h1>每日韓文新聞播報</h1></div>
 <label class="datepick">選擇日期 <select id="dateSel" aria-label="選擇日期"><option value="0" selected>2026-12-31・車銀優</option><option value="1">2026-12-30・朴寶劍</option></select></label></div>
 
 <div class="card">
@@ -81,7 +81,7 @@ let day=DAYS[0], idx=0, playing=false, showKo=true, started=false; const GAP_JS=
 const $=id=>document.getElementById(id), player=$('player');
 function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
 function renderDay(){
-  $('titleDate').textContent=day.date; $('cardDate').textContent=day.date;
+  $('cardDate').textContent=day.date;
   $('cardName').textContent=day.anchorName; $('cardTag').textContent=day.tagline;
   if(day.poster)$('poster').src=day.poster;
   $('photoCredit').innerHTML=day.photoSource&&day.photoSource.url?`<a href="${esc(day.photoSource.url)}" target="_blank" rel="noopener">${esc(day.photoSource.label)}</a>`:'見原出處';
@@ -163,7 +163,7 @@ function setupMediaSession(){
   const l=day.lines[idx]||{};
   try{
     navigator.mediaSession.metadata=new MediaMetadata({
-      title:'每日韓文新聞播報 '+day.date+'・'+(l.segTitle||''),
+      title:'每日韓文新聞播報・'+(l.segTitle||''),
       artist:day.anchorName+'（本人照片・虛構配音）',
       album:'每日韓文新聞播報',
       artwork:day.poster?[{src:day.poster,sizes:'720x1040',type:'image/jpeg'}]:[]
